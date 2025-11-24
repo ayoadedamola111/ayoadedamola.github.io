@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en" class="h-full w-full">
+ <head>
+  <meta charset="UTF-8">
+  <title>ROYALTY – Animator &amp; Web Designer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script><!-- Canva SDKs -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+      body {
+        box-sizing: border-box;
+      }
+
+      /* Smooth focus outlines for accessibility */
+      :focus-visible {
+        outline: 3px solid #ffffff;
+        outline-offset: 3px;
+      }
+
+      /* Simple keyframe for hero "orbiting" shapes */
+      @keyframes float-orbit {
+        0% {
+          transform: translate(0, 0);
+        }
+        25% {
+          transform: translate(4%, 2%);
+        }
+        50% {
+          transform: translate(0, 4%);
+        }
+        75% {
+          transform: translate(-4%, 2%);
+        }
+        100% {
+          transform: translate(0, 0);
+        }
+      }
+
+      .orbit-slow {
+        animation: float-orbit 16s ease-in-out infinite;
+      }
+
+      .orbit-fast {
+        animation: float-orbit 10s ease-in-out infinite;
+      }
+
+      .app-wrapper {
+        width: 100%;
+        min-height: 100%;
+      }
+
+      .main-content {
+        max-width: 1120px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full m-0 p-0">
+  <div id="app-root" class="app-wrapper bg-[#050816] text-[#e5e7eb] flex flex-col" style="font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+   <header class="w-full border-b border-[#1f2937]/60">
+    <nav class="main-content flex items-center justify-between px-6 py-4 gap-4" aria-label="Main navigation">
+     <div class="flex items-center gap-3"><!-- Simple avatar-like monogram using SVG -->
+      <div class="flex items-center justify-center w-11 h-11 rounded-full bg-[#4f46e5]" aria-hidden="true"><span class="text-sm font-semibold text-white tracking-wide"> R </span>
+      </div>
+      <div class="flex flex-col"><span class="text-xs uppercase tracking-[0.18em] text-[#9ca3af]"> Portfolio </span> <span class="text-sm font-medium text-[#f9fafb] whitespace-nowrap"> ROYALTY </span>
+      </div>
+     </div>
+     <div class="hidden sm:flex items-center gap-6 text-xs text-[#9ca3af]"><a href="#about" class="hover:text-[#f9fafb] transition-colors">About</a> <a href="#services" class="hover:text-[#f9fafb] transition-colors">Services</a> <a href="#contact" class="hover:text-[#f9fafb] transition-colors">Contact</a>
+     </div>
+    </nav>
+   </header>
+   <main class="flex-1"><!-- Hero Section -->
+    <section id="hero" class="w-full" aria-labelledby="hero-title">
+     <div class="main-content px-6 pt-10 pb-12 sm:pt-14 sm:pb-16 md:flex md:items-center md:gap-10"><!-- Left: text -->
+      <div class="flex-1 flex flex-col gap-6 relative z-10">
+       <p class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#a855f7]"><span class="inline-block w-1.5 h-1.5 rounded-full bg-[#a855f7]"></span> Animator &amp; Web Designer</p>
+       <div class="space-y-3">
+        <h1 id="hero-title" class="hero-title text-3xl sm:text-4xl md:text-5xl font-semibold text-[#f9fafb] leading-tight">I bring stories to life with motion &amp; modern web design.</h1>
+        <p class="hero-subtitle text-sm sm:text-base text-[#9ca3af] max-w-xl">I'm <span class="font-semibold">ROYALTY</span> (Ayoade), blending expressive animation with clean, responsive websites so your ideas move, breathe, and connect with people.</p>
+       </div>
+       <div class="flex flex-wrap items-center gap-3 pt-2"><button id="hero-contact-btn" type="button" class="primary-btn inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-[#4f46e5] text-xs sm:text-sm font-medium text-white shadow-lg shadow-[#4f46e5]/40 hover:bg-[#4338ca] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816] focus-visible:ring-[#4f46e5] transition-colors" aria-label="Jump to contact section"> Let's create something </button> <button id="hero-secondary-btn" type="button" class="secondary-btn inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-[#4b5563] text-xs sm:text-sm font-medium text-[#e5e7eb] hover:border-[#9ca3af] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816] focus-visible:ring-[#4b5563] transition-colors" aria-label="Scroll to services"> See what I do </button>
+       </div>
+      </div><!-- Right: animated abstract "creativity" illustration -->
+      <div class="flex-1 relative mt-10 md:mt-0 flex items-center justify-center" aria-hidden="true">
+       <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-[2rem] bg-[#111827] border border-[#1f2937] shadow-2xl shadow-black/60 relative overflow-hidden flex items-center justify-center"><!-- orbiting shapes -->
+        <div class="absolute inset-0 opacity-70 mix-blend-screen pointer-events-none">
+         <div class="absolute -top-6 -right-4 w-32 h-32 rounded-full bg-[#4f46e5]/70 blur-2xl orbit-slow"></div>
+         <div class="absolute -bottom-8 -left-6 w-40 h-40 rounded-full bg-[#a855f7]/70 blur-2xl orbit-fast"></div>
+        </div><!-- Main "screen" with timeline bars to suggest animation -->
+        <div class="relative w-11/12 h-11/12 rounded-2xl bg-[#020617] border border-[#1f2937] flex flex-col">
+         <div class="flex items-center justify-between px-3 py-2 border-b border-[#111827]">
+          <div class="flex items-center gap-1.5 text-[10px] text-[#9ca3af]"><span class="inline-block w-1.5 h-1.5 rounded-full bg-[#ef4444]"></span> <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#eab308]"></span> <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#22c55e]"></span> <span class="ml-1.5 uppercase tracking-[0.18em]">REEL</span>
+          </div><span class="text-[10px] text-[#6b7280]">00:12 / 01:30</span>
+         </div><!-- stylised "frame" -->
+         <div class="flex-1 flex items-center justify-center px-3 py-3">
+          <svg viewbox="0 0 160 90" class="w-full h-full" role="img" aria-label="Abstract animation and web design illustration"><defs>
+            <lineargradient id="grad-main" x1="0%" y1="0%" x2="100%" y2="100%">
+             <stop offset="0%" stop-color="#4f46e5" />
+             <stop offset="100%" stop-color="#a855f7" />
+            </lineargradient>
+           </defs> <!-- "monitor" --> <rect x="8" y="10" width="96" height="56" rx="6" fill="#020617" stroke="#1f2937" stroke-width="1.5" /> <rect x="12" y="14" width="88" height="10" rx="3" fill="url(#grad-main)" opacity="0.85" /> <!-- timeline bars --> <rect x="12" y="30" width="20" height="4" rx="2" fill="#4f46e5" opacity="0.9" /> <rect x="36" y="30" width="34" height="4" rx="2" fill="#a855f7" opacity="0.9" /> <rect x="74" y="30" width="22" height="4" rx="2" fill="#4f46e5" opacity="0.9" /> <rect x="18" y="38" width="30" height="4" rx="2" fill="#a855f7" opacity="0.9" /> <rect x="52" y="38" width="24" height="4" rx="2" fill="#4f46e5" opacity="0.9" /> <rect x="80" y="38" width="18" height="4" rx="2" fill="#a855f7" opacity="0.9" /> <!-- "playhead" --> <line x1="40" y1="26" x2="40" y2="52" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="2 2" /> <polygon points="37,24 43,24 40,20" fill="#e5e7eb" /> <!-- side panel suggesting web layout --> <rect x="112" y="16" width="40" height="50" rx="5" fill="#020617" stroke="#1f2937" stroke-width="1.5" /> <rect x="116" y="20" width="32" height="6" rx="3" fill="#4f46e5" opacity="0.9" /> <rect x="116" y="30" width="26" height="4" rx="2" fill="#e5e7eb" opacity="0.7" /> <rect x="116" y="37" width="20" height="4" rx="2" fill="#9ca3af" opacity="0.8" /> <rect x="116" y="46" width="28" height="10" rx="3" fill="#a855f7" opacity="0.9" />
+          </svg>
+         </div><!-- tiny timeline progress at bottom -->
+         <div class="px-3 pb-2 flex items-center gap-2 text-[10px] text-[#6b7280]">
+          <div class="flex-1 h-1.5 rounded-full bg-[#111827] overflow-hidden">
+           <div class="h-full w-1/2 rounded-full bg-[#4f46e5]"></div>
+          </div><span>Animation &amp; Web</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- About Section -->
+    <section id="about" class="w-full border-t border-[#1f2937]/60" aria-labelledby="about-title">
+     <div class="main-content px-6 py-10 sm:py-12">
+      <div class="max-w-2xl space-y-4">
+       <h2 id="about-title" class="about-title text-xl sm:text-2xl font-semibold text-[#f9fafb]">About ROYALTY</h2>
+       <p class="about-body text-sm sm:text-base text-[#9ca3af] leading-relaxed">I'm a multidisciplinary creative focused on animation and web design. I love crafting motion that feels purposeful— from character-driven stories to clean interface animations—then pairing it with websites that are fast, responsive and easy to navigate.</p>
+       <p class="about-body-2 text-sm sm:text-base text-[#9ca3af] leading-relaxed">My work balances artistic expression with clear communication. I enjoy collaborating with brands, studios, and individuals who want visuals that feel alive: expressive, modern, and built with the web in mind.</p>
+      </div>
+     </div>
+    </section><!-- Services Section -->
+    <section id="services" class="w-full border-t border-[#1f2937]/60 bg-[#020617]" aria-labelledby="services-title">
+     <div class="main-content px-6 py-10 sm:py-12">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+       <div>
+        <h2 id="services-title" class="services-title text-xl sm:text-2xl font-semibold text-[#f9fafb]">What I can create for you</h2>
+        <p class="text-sm text-[#9ca3af] mt-1.5 max-w-md">From animated explainers to interactive portfolios, I combine motion design and development into one smooth process.</p>
+       </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6"><!-- Animation Card -->
+       <article class="rounded-2xl border border-[#1f2937] bg-[#050816] p-5 flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+         <div class="w-9 h-9 rounded-xl bg-[#4f46e5]/20 flex items-center justify-center"><span class="text-lg" aria-hidden="true">🎬</span>
+         </div>
+         <h3 class="animation-service-title text-sm sm:text-base font-semibold text-[#f9fafb]">2D/3D Animation &amp; Motion Graphics</h3>
+        </div>
+        <p class="animation-service-body text-sm text-[#9ca3af] leading-relaxed">Storyboards, character animation, logo animations, lower thirds, titles, and smooth UI motion. I focus on timing, rhythm, and personality so every movement supports your message.</p>
+        <ul class="text-xs text-[#9ca3af] space-y-1 pt-1">
+         <li>• Explainer &amp; promo videos</li>
+         <li>• Social media loops &amp; reels</li>
+         <li>• Brand &amp; logo animations</li>
+        </ul>
+       </article><!-- Web Design Card -->
+       <article class="rounded-2xl border border-[#1f2937] bg-[#050816] p-5 flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+         <div class="w-9 h-9 rounded-xl bg-[#a855f7]/20 flex items-center justify-center"><span class="text-lg" aria-hidden="true">💻</span>
+         </div>
+         <h3 class="web-service-title text-sm sm:text-base font-semibold text-[#f9fafb]">Modern Web Design &amp; Frontend</h3>
+        </div>
+        <p class="web-service-body text-sm text-[#9ca3af] leading-relaxed">Clean, responsive layouts with subtle motion and thoughtful details. I design and build pages that feel polished on desktop and mobile, always focused on clarity and usability.</p>
+        <ul class="text-xs text-[#9ca3af] space-y-1 pt-1">
+         <li>• Portfolio &amp; landing pages</li>
+         <li>• Animation-ready interfaces</li>
+         <li>• Smooth micro-interactions</li>
+        </ul>
+       </article>
+      </div>
+     </div>
+    </section><!-- Contact Section -->
+    <section id="contact" class="w-full border-t border-[#1f2937]/60" aria-labelledby="contact-title">
+     <div class="main-content px-6 py-10 sm:py-12">
+      <div class="rounded-2xl border border-[#1f2937] bg-[#020617] px-5 py-6 sm:px-7 sm:py-7 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+       <div class="space-y-3 max-w-xl">
+        <h2 id="contact-title" class="contact-title text-lg sm:text-xl font-semibold text-[#f9fafb]">Ready to bring your idea to life?</h2>
+        <p class="text-sm sm:text-base text-[#9ca3af] leading-relaxed">Whether you need an animated piece, a portfolio, or a full website with motion built in, I'd love to hear what you're working on.</p>
+        <div class="pt-2 space-y-2.5">
+         <div class="flex items-center gap-2.5 text-sm text-[#e5e7eb]"><span class="text-base" aria-hidden="true">📧</span> <a href="mailto:ayoade.damola111@gmail.com" class="hover:text-[#a855f7] transition-colors"> ayoade.damola111@gmail.com </a>
+         </div>
+         <div class="flex items-center gap-2.5 text-sm text-[#e5e7eb]"><span class="text-base" aria-hidden="true">💬</span> <a href="https://wa.me/905338234739" target="_blank" rel="noopener noreferrer" class="hover:text-[#a855f7] transition-colors"> WhatsApp: +90 533 823 4739 </a>
+         </div>
+        </div>
+       </div>
+       <div class="flex flex-col items-start gap-3 min-w-[180px]"><a href="mailto:ayoade.damola111@gmail.com" class="contact-cta inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-[#4f46e5] text-xs sm:text-sm font-medium text-white shadow-md shadow-[#4f46e5]/50 hover:bg-[#4338ca] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#020617] focus-visible:ring-[#4f46e5] transition-colors"> Email me </a> <a href="https://wa.me/905338234739" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-[#4b5563] text-xs sm:text-sm font-medium text-[#e5e7eb] hover:border-[#9ca3af] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#020617] focus-visible:ring-[#4b5563] transition-colors"> Message on WhatsApp </a>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main>
+   <footer class="w-full border-t border-[#1f2937]/60 bg-[#020617]" aria-label="Footer">
+    <div class="main-content px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-[#6b7280]">
+     <p>© <span id="footer-year"></span> <span class="font-medium text-[#9ca3af]">ROYALTY</span>. All rights reserved.</p>
+     <p>Animator · Web Designer · Frontend Creative</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+      // -------- Element SDK Config & Editable Features --------
+      (function () {
+        const defaultConfig = {
+          // Colors (up to 5 total)
+          background_color: "#050816", // BACKGROUND
+          surface_color: "#020617", // SECONDARY_SURFACE
+          text_color: "#e5e7eb", // TEXT
+          primary_action_color: "#4f46e5", // PRIMARY_ACTION
+          secondary_action_color: "#a855f7", // SECONDARY_ACTION
+
+          // Font controls
+          font_family: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+          font_size: 16,
+
+          // Text content
+          hero_title: "I bring stories to life with motion & modern web design.",
+          hero_subtitle:
+            "I'm ROYALTY (Ayoade), blending expressive animation with clean, responsive websites so your ideas move, breathe, and connect with people.",
+          about_title: "About ROYALTY",
+          about_body:
+            "I'm a multidisciplinary creative focused on animation and web design. I love crafting motion that feels purposeful—from character-driven stories to clean interface animations—then pairing it with websites that are fast, responsive and easy to navigate.",
+          about_body_2:
+            "My work balances artistic expression with clear communication. I enjoy collaborating with brands, studios, and individuals who want visuals that feel alive: expressive, modern, and built with the web in mind.",
+          services_title: "What I can create for you",
+          animation_service_title: "2D/3D Animation & Motion Graphics",
+          animation_service_body:
+            "Storyboards, character animation, logo animations, lower thirds, titles, and smooth UI motion. I focus on timing, rhythm, and personality so every movement supports your message.",
+          web_service_title: "Modern Web Design & Frontend",
+          web_service_body:
+            "Clean, responsive layouts with subtle motion and thoughtful details. I design and build pages that feel polished on desktop and mobile, always focused on clarity and usability.",
+          contact_title: "Ready to bring your idea to life?"
+        };
+
+        // Apply config-driven UI updates
+        async function onConfigChange(config) {
+          const cfg = Object.assign({}, defaultConfig, config || {});
+          const root = document.getElementById("app-root");
+          if (!root) return;
+
+          // Colors
+          root.style.backgroundColor = cfg.background_color;
+
+          document
+            .querySelectorAll(
+              "header, #services, #contact, footer, .main-content-card-surface"
+            )
+            .forEach(function (el) {
+              // we explicitly set where needed; section backgrounds individually below
+            });
+
+          // Section backgrounds using surface color
+          const servicesSection = document.getElementById("services");
+          if (servicesSection) {
+            servicesSection.style.backgroundColor = cfg.surface_color;
+          }
+          const contactSection = document.getElementById("contact");
+          if (contactSection) {
+            contactSection.style.backgroundColor = cfg.surface_color;
+          }
+          const footer = document.querySelector("footer");
+          if (footer) {
+            footer.style.backgroundColor = cfg.surface_color;
+          }
+
+          // Text color (main text)
+          root.style.color = cfg.text_color;
+
+          // Primary buttons
+          document
+            .querySelectorAll(".primary-btn, .contact-cta")
+            .forEach(function (btn) {
+              btn.style.backgroundColor = cfg.primary_action_color;
+              btn.style.boxShadow =
+                "0 14px 40px " + cfg.primary_action_color + "66";
+            });
+
+          // Secondary buttons / accents
+          document
+            .querySelectorAll(".secondary-btn")
+            .forEach(function (btn) {
+              btn.style.borderColor = "#4b5563";
+            });
+
+          // Subtle accent blocks can use secondary_action_color
+          const animationIcon = document.querySelector(
+            "#services article:nth-child(1) div.w-9"
+          );
+          const webIcon = document.querySelector(
+            "#services article:nth-child(2) div.w-9"
+          );
+          if (animationIcon) {
+            animationIcon.style.backgroundColor =
+              cfg.primary_action_color + "33";
+          }
+          if (webIcon) {
+            webIcon.style.backgroundColor =
+              cfg.secondary_action_color + "33";
+          }
+
+          // Typography: font family and base size
+          const baseFont = cfg.font_family;
+          const baseSize = Number(cfg.font_size) || 16;
+
+          const appWrapper = document.getElementById("app-root");
+          if (appWrapper) {
+            appWrapper.style.fontFamily = baseFont + ", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+            appWrapper.style.fontSize = baseSize + "px";
+          }
+
+          // Scale headings and smaller text
+          const heroTitle = document.querySelector(".hero-title");
+          const aboutTitle = document.querySelector(".about-title");
+          const servicesTitle = document.querySelector(".services-title");
+          const contactTitle = document.querySelector(".contact-title");
+
+          if (heroTitle) heroTitle.style.fontSize = baseSize * 2 + "px";
+          if (aboutTitle) aboutTitle.style.fontSize = baseSize * 1.5 + "px";
+          if (servicesTitle) servicesTitle.style.fontSize = baseSize * 1.5 + "px";
+          if (contactTitle) contactTitle.style.fontSize = baseSize * 1.4 + "px";
+
+          document
+            .querySelectorAll("p, li, button, a, small, span")
+            .forEach(function (node) {
+              if (!node.classList.contains("hero-title") &&
+                  !node.classList.contains("about-title") &&
+                  !node.classList.contains("services-title") &&
+                  !node.classList.contains("contact-title")) {
+                node.style.fontSize = baseSize + "px";
+              }
+            });
+
+          // Text content updates
+          if (heroTitle) heroTitle.textContent = cfg.hero_title;
+          const heroSubtitle = document.querySelector(".hero-subtitle");
+          if (heroSubtitle) heroSubtitle.textContent = cfg.hero_subtitle;
+
+          if (aboutTitle) aboutTitle.textContent = cfg.about_title;
+          const aboutBody = document.querySelector(".about-body");
+          if (aboutBody) aboutBody.textContent = cfg.about_body;
+          const aboutBody2 = document.querySelector(".about-body-2");
+          if (aboutBody2) aboutBody2.textContent = cfg.about_body_2;
+
+          if (servicesTitle) servicesTitle.textContent = cfg.services_title;
+          const animTitle = document.querySelector(".animation-service-title");
+          const animBody = document.querySelector(".animation-service-body");
+          if (animTitle) animTitle.textContent = cfg.animation_service_title;
+          if (animBody) animBody.textContent = cfg.animation_service_body;
+
+          const webTitle = document.querySelector(".web-service-title");
+          const webBody = document.querySelector(".web-service-body");
+          if (webTitle) webTitle.textContent = cfg.web_service_title;
+          if (webBody) webBody.textContent = cfg.web_service_body;
+
+          if (contactTitle) contactTitle.textContent = cfg.contact_title;
+        }
+
+        function mapToCapabilities(config) {
+          const cfg = Object.assign({}, defaultConfig, config || {});
+          return {
+            recolorables: [
+              {
+                get: function () {
+                  return cfg.background_color || defaultConfig.background_color;
+                },
+                set: function (value) {
+                  if (!window.elementSdk) return;
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+              {
+                get: function () {
+                  return cfg.surface_color || defaultConfig.surface_color;
+                },
+                set: function (value) {
+                  if (!window.elementSdk) return;
+                  window.elementSdk.setConfig({ surface_color: value });
+                }
+              },
+              {
+                get: function () {
+                  return cfg.text_color || defaultConfig.text_color;
+                },
+                set: function (value) {
+                  if (!window.elementSdk) return;
+                  window.elementSdk.setConfig({ text_color: value });
+                }
+              },
+              {
+                get: function () {
+                  return (
+                    cfg.primary_action_color ||
+                    defaultConfig.primary_action_color
+                  );
+                },
+                set: function (value) {
+                  if (!window.elementSdk) return;
+                  window.elementSdk.setConfig({ primary_action_color: value });
+                }
+              },
+              {
+                get: function () {
+                  return (
+                    cfg.secondary_action_color ||
+                    defaultConfig.secondary_action_color
+                  );
+                },
+                set: function (value) {
+                  if (!window.elementSdk) return;
+                  window.elementSdk.setConfig({ secondary_action_color: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: function () {
+                return cfg.font_family || defaultConfig.font_family;
+              },
+              set: function (value) {
+                if (!window.elementSdk) return;
+                window.elementSdk.setConfig({ font_family: value });
+              }
+            },
+            fontSizeable: {
+              get: function () {
+                return Number(cfg.font_size) || defaultConfig.font_size;
+              },
+              set: function (value) {
+                if (!window.elementSdk) return;
+                window.elementSdk.setConfig({ font_size: value });
+              }
+            }
+          };
+        }
+
+        function mapToEditPanelValues(config) {
+          const cfg = Object.assign({}, defaultConfig, config || {});
+          return new Map([
+            ["hero_title", cfg.hero_title],
+            ["hero_subtitle", cfg.hero_subtitle],
+            ["about_title", cfg.about_title],
+            ["about_body", cfg.about_body],
+            ["about_body_2", cfg.about_body_2],
+            ["services_title", cfg.services_title],
+            ["animation_service_title", cfg.animation_service_title],
+            ["animation_service_body", cfg.animation_service_body],
+            ["web_service_title", cfg.web_service_title],
+            ["web_service_body", cfg.web_service_body],
+            ["contact_title", cfg.contact_title]
+          ]);
+        }
+
+        if (window.elementSdk && typeof window.elementSdk.init === "function") {
+          window.elementSdk.init({
+            defaultConfig: defaultConfig,
+            onConfigChange: onConfigChange,
+            mapToCapabilities: mapToCapabilities,
+            mapToEditPanelValues: mapToEditPanelValues
+          });
+        } else {
+          // Fallback: apply defaults immediately if SDK is unavailable
+          onConfigChange(defaultConfig);
+        }
+      })();
+
+      // -------- Basic interactivity (no persistence) --------
+      (function () {
+        // Smooth-ish scroll within iframe
+        function scrollToSection(id) {
+          var section = document.getElementById(id);
+          if (!section) return;
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        var heroContact = document.getElementById("hero-contact-btn");
+        if (heroContact) {
+          heroContact.addEventListener("click", function () {
+            scrollToSection("contact");
+          });
+        }
+
+        var heroSecondary = document.getElementById("hero-secondary-btn");
+        if (heroSecondary) {
+          heroSecondary.addEventListener("click", function () {
+            scrollToSection("services");
+          });
+        }
+
+        var navLinks = document.querySelectorAll("header nav a[href^='#']");
+        navLinks.forEach(function (link) {
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+            var targetId = link.getAttribute("href").replace("#", "");
+            scrollToSection(targetId);
+          });
+        });
+
+        // Footer year
+        var yearSpan = document.getElementById("footer-year");
+        if (yearSpan) {
+          yearSpan.textContent = new Date().getFullYear();
+        }
+      })();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a3c3ad800d0d381',t:'MTc2NDAyMjE1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
